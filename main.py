@@ -22,9 +22,16 @@ LINE = (
 )
 
 
+def validate(line: str) -> None:
+    """Enforce the kit constraints on a candidate entry line."""
+    assert 1 <= len(line) <= 140, f"line must be 1-140 characters, got {len(line)}"
+    assert "\n" not in line and "\r" not in line, "line must be a single line"
+    assert line.strip(), "line must not be whitespace-only"
+    assert line == line.strip(), "line must not have leading/trailing whitespace"
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 140, f"line must be 1-140 characters, got {len(LINE)}"
-    assert "\n" not in LINE and "\r" not in LINE, "line must be a single line"
+    validate(LINE)
     data = (LINE + "\n").encode("utf-8")
     data.decode("utf-8")  # round-trip: output is valid UTF-8
     out = Path(os.environ.get("OUTPUT", "/output/entry.txt"))
